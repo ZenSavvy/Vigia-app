@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Vigía App",
+  "short_name": "Vigía",
+  "description": "Control de accesos y seguridad",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1330",
+  "theme_color": "#0b1330",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    }
+  ]
+}

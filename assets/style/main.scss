@@ -1,0 +1,1540 @@
+// ================================================
+// Main Styles
+// ================================================
+
+// ================================================
+// Design system tokens
+// Light is the default; [data-theme="night"] flips the themed tokens.
+// Legacy aliases (--primary, --bg-dark, …) are kept for admin screens.
+// ================================================
+:root {
+  // ── Brand accent ──
+  --accent: #1d4eed;
+  --accent-text: #ffffff;
+
+  // ── Themed surface tokens (Light) ──
+  --app-bg: #e6e8ee;
+  --c-surface: #ffffff;
+  --c-surface-2: #f1f2f6;
+  --c-text: #15161a;
+  --c-text-sec: rgba(21, 22, 26, 0.56);
+  --c-text-ter: rgba(21, 22, 26, 0.40);
+  --c-border: rgba(21, 22, 26, 0.08);
+  --c-border-2: rgba(21, 22, 26, 0.13);
+  --c-header-bg: rgba(241, 242, 246, 0.82);
+  --c-nav-bg: rgba(241, 242, 246, 0.86);
+  --c-chip: #e7e9f0;
+  --c-success: #15803d;
+  --c-success-bg: #e8f1ea;
+  --c-danger: #dc2626;
+  --c-danger-bg: #fbeaea;
+  --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 5px 16px rgba(0, 0, 0, 0.05);
+
+  // ── Legacy aliases (kept for untouched screens) ──
+  --primary: #1d4eed;
+  --primary-dark: #103ac4;
+  --primary-light: #6a8af5;
+  --bg-light: #f9f9fb;
+  --bg-dark: #0b1330;
+  --surface: #e9eaef;
+  --surface-2: #dddfe6;
+  --text-dark: #0a0d18;
+  --text-muted: #5e6476;
+  --text-light: #949aac;
+  --white: #ffffff;
+  --border: #c9ccd7;
+  --success: #34c759;
+  --danger: #ff3b30;
+  --warning: #ff9500;
+
+  --font-primary: 'Manrope', sans-serif;
+  --nav-height: 72px;
+  --header-height: 64px;
+
+  // ── Ancho del contenido ──
+  // Móvil: la app ocupa todo. En pantallas grandes el CONTENIDO crece hasta un
+  // tope (el fondo y las barras siempre van a todo lo ancho, ver
+  // .page-container): una fila de 1400px de largo es ilegible.
+  --app-w: 480px;
+  --app-pad: 16px;
+}
+
+// Tablet: el contenido respira y las rejillas pasan a 4 columnas.
+@media (min-width: 768px) {
+  :root {
+    --app-w: 760px;
+    --app-pad: 22px;
+  }
+}
+
+// Escritorio: un poco más ancho y ya. Más allá de esto el ojo pierde el
+// renglón y las tarjetas se vuelven barras vacías.
+@media (min-width: 1200px) {
+  :root {
+    --app-w: 1040px;
+    --app-pad: 26px;
+  }
+}
+
+// ── Night mode: flip themed tokens only ──
+[data-theme="night"] {
+  --app-bg: #0a0e1b;
+  --c-surface: #121a30;
+  --c-surface-2: #17203a;
+  --c-text: #eceef3;
+  --c-text-sec: rgba(236, 238, 243, 0.56);
+  --c-text-ter: rgba(236, 238, 243, 0.36);
+  --c-border: rgba(255, 255, 255, 0.07);
+  --c-border-2: rgba(255, 255, 255, 0.11);
+  --c-header-bg: rgba(10, 14, 27, 0.72);
+  --c-nav-bg: rgba(10, 14, 27, 0.82);
+  --c-chip: #1a2546;
+  --c-success: #34d399;
+  --c-success-bg: rgba(52, 211, 153, 0.13);
+  --c-danger: #f87171;
+  --c-danger-bg: rgba(248, 113, 113, 0.13);
+  --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.45);
+
+  // ── Remap de los alias legacy ──
+  // Clases globales como .card, .section-header o .list-item siguen usando
+  // --white / --text-dark / --border. Al ser valores fijos, en tema oscuro
+  // dejaban tarjetas blancas y títulos negros sobre fondo negro (pasaba en
+  // /perfil/suscripcion). Se remapean aquí, en un solo lugar, en vez de
+  // reescribir cada pantalla.
+  --white: var(--c-surface);
+  --bg-light: var(--app-bg);
+  --surface: var(--c-surface-2);
+  --surface-2: var(--c-chip);
+  --text-dark: var(--c-text);
+  --text-muted: var(--c-text-sec);
+  --text-light: var(--c-text-ter);
+  --border: var(--c-border-2);
+  --success: var(--c-success);
+  --danger: var(--c-danger);
+}
+
+// ================================================
+// Base
+// ================================================
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: var(--font-primary);
+  background-color: var(--app-bg);
+  color: var(--c-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// ================================================
+// Material Symbols
+// ================================================
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  line-height: 1;
+  vertical-align: middle;
+  user-select: none;
+
+  &.filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  &.sm {
+    font-size: 20px;
+  }
+
+  &.lg {
+    font-size: 28px;
+  }
+
+  &.xl {
+    font-size: 36px;
+  }
+}
+
+// ================================================
+// Layout
+// ================================================
+// El ancho de la app vive en una variable, no repartido en cada archivo.
+// Antes eran tres `max-width: 480px` sueltos que había que cambiar a mano y
+// que se desincronizaban; ahora el contenedor, la nav y las hojas modales
+// leen todos de aquí.
+.page-container {
+  min-height: 100dvh;
+  background-color: var(--app-bg);
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease;
+}
+
+// El tope de ancho va en el CONTENIDO, no en el contenedor.
+//
+// Antes `.page-container` llevaba `max-width: var(--app-w)`: en escritorio la
+// app entera quedaba encajonada en una columna, con franjas a los lados, las
+// cabeceras cortadas a media pantalla y el fondo del login recortado. Ahora el
+// fondo y las barras ocupan toda la pantalla y lo que se lee se centra a
+// --app-w. Todas las pantallas del residente son `<div>` con una cabecera
+// (`<header>`, de los componentes App*Header) y un `<main>`, así que basta con
+// eso, sin tocar cada página.
+//
+// En el teléfono (y en la app nativa) no cambia nada: el ancho de pantalla ya
+// es menor que --app-w.
+.page-container > div > header > *,
+.page-container > div > main {
+  width: 100%;
+  max-width: var(--app-w);
+  margin-inline: auto;
+}
+
+// Pantallas de formulario (datos, contraseña, invitar…): un campo de 1040px
+// de largo no se lee; se quedan en un ancho de lectura.
+.page-container > .screen--narrow > header > *,
+.page-container > .screen--narrow > main {
+  max-width: 640px;
+}
+
+.page-content {
+  padding: 1rem 1.25rem;
+  padding-bottom: calc(var(--nav-height) + 1.5rem + env(safe-area-inset-bottom));
+}
+
+.page-content--auth {
+  // Pantallas de un solo formulario: ancho de lectura, centradas.
+  width: 100%;
+  max-width: 488px;
+  margin-inline: auto;
+  padding: 1.5rem 1.5rem;
+  padding-bottom: 2rem;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+// ================================================
+// App Header
+// ================================================
+.app-header {
+  background-color: var(--bg-dark);
+  padding: 0.875rem 1.25rem;
+  padding-top: calc(0.875rem + env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+
+    img {
+      height: 32px;
+      width: auto;
+    }
+
+    &-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+
+      .brand {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--primary);
+        letter-spacing: 0.02em;
+      }
+
+      .subtitle {
+        font-size: 0.7rem;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 400;
+      }
+    }
+  }
+
+  &__title {
+    flex: 1;
+    text-align: center;
+
+    h1 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .location {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 400;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .material-symbols-outlined {
+      font-size: 20px;
+    }
+  }
+
+  &__back {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+    flex-shrink: 0;
+
+    &:active {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .material-symbols-outlined {
+      font-size: 20px;
+      margin-left: 4px;
+    }
+  }
+}
+
+// ================================================
+// Bottom Navigation
+// ================================================
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  // Barra de borde a borde en el teléfono; desde 768px es píldora (abajo).
+  height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--c-nav-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-top: 1px solid var(--c-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 200;
+  transition: background 0.3s ease, border-color 0.3s ease;
+
+  &__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--c-text-ter);
+    transition: color 0.2s;
+
+    .material-symbols-outlined {
+      font-size: 24px;
+      transition: font-variation-settings 0.2s;
+    }
+
+    span.label {
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    &.active {
+      color: var(--accent);
+
+      span.label { font-weight: 700; }
+
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+      }
+    }
+  }
+
+  // En pantallas grandes la barra pegada al borde inferior se ve como un
+  // teléfono estirado. Flotando como píldora se lee como una app pensada
+  // para esa pantalla, y deja de tocar los bordes.
+  @media (min-width: 768px) {
+    bottom: 20px;
+    width: auto;
+    max-width: none;
+    height: auto;
+    padding: 6px 10px;
+    border: 1px solid var(--c-border);
+    border-radius: 999px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08);
+    gap: 4px;
+
+    &__item {
+      flex: 0 0 auto;
+      min-width: 82px;
+      padding: 8px 6px;
+      border-radius: 999px;
+    }
+  }
+}
+
+[data-theme="night"] .bottom-nav {
+  @media (min-width: 768px) {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+}
+
+// ================================================
+// Buttons
+// ================================================
+.btn-primary {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 0.75rem;
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s, transform 0.1s;
+  letter-spacing: 0.01em;
+
+  &:hover {
+    background-color: var(--primary-dark);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  // Sin esto, un botón deshabilitado se veía exactamente igual que uno activo
+  // y el usuario lo picaba sin entender por qué no pasaba nada.
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+    &:hover { background-color: var(--primary); }
+    &:active { transform: none; }
+  }
+
+  .material-symbols-outlined {
+    font-size: 20px;
+  }
+}
+
+.btn-outline {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  background-color: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  border-radius: 0.75rem;
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: rgba(29, 78, 237, 0.08);
+  }
+
+  .material-symbols-outlined {
+    font-size: 20px;
+  }
+}
+
+.btn-ghost {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-decoration: none;
+}
+
+// ================================================
+// Form Elements
+// ================================================
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-bottom: 1rem;
+
+  label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .input-icon {
+    position: absolute;
+    left: 0.875rem;
+    color: var(--text-light);
+    pointer-events: none;
+
+    .material-symbols-outlined {
+      font-size: 20px;
+    }
+  }
+
+  .input-action {
+    position: absolute;
+    right: 0.875rem;
+    color: var(--text-light);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+
+    .material-symbols-outlined {
+      font-size: 20px;
+    }
+  }
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.875rem 1rem 0.875rem 2.875rem;
+  background-color: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 0.75rem;
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+
+  &::placeholder {
+    color: var(--text-light);
+  }
+
+  &:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(29, 78, 237, 0.12);
+  }
+}
+
+// ================================================
+// Cards
+// ================================================
+.card {
+  background: var(--white);
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  overflow: hidden;
+
+  &--dark {
+    background: var(--bg-dark);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  &--orange {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border: none;
+    color: var(--white);
+  }
+}
+
+// ================================================
+// Section Headers
+// ================================================
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+
+  h2 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .see-all {
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+}
+
+// ================================================
+// List Items
+// ================================================
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--surface-2);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 0.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    &--primary {
+      background: rgba(29, 78, 237, 0.12);
+      color: var(--primary);
+    }
+
+    &--success {
+      background: rgba(52, 199, 89, 0.12);
+      color: var(--success);
+    }
+
+    &--muted {
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .material-symbols-outlined {
+      font-size: 20px;
+    }
+  }
+
+  &__content {
+    flex: 1;
+
+    .title {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+  }
+
+  &__chevron {
+    color: var(--text-light);
+
+    .material-symbols-outlined {
+      font-size: 20px;
+    }
+  }
+}
+
+// ================================================
+// Modal Overlay
+// ================================================
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 500;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  &--center {
+    align-items: center;
+  }
+}
+
+.modal-sheet {
+  background: var(--white);
+  border-radius: 1.5rem 1.5rem 0 0;
+  padding: 1.5rem 1.5rem;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  width: 100%;
+  max-width: 480px;
+
+  &__handle {
+    width: 40px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 9999px;
+    margin: 0 auto 1.25rem;
+  }
+
+  &__title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 0.375rem;
+  }
+
+  &__subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+}
+
+// ================================================
+// Badge / Status
+// ================================================
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+
+  &--success {
+    background: rgba(52, 199, 89, 0.12);
+    color: var(--success);
+  }
+
+  &--warning {
+    background: rgba(255, 149, 0, 0.12);
+    color: var(--warning);
+  }
+
+  &--primary {
+    background: rgba(29, 78, 237, 0.12);
+    color: var(--primary);
+  }
+
+  &--live {
+    background: rgba(255, 59, 48, 0.12);
+    color: var(--danger);
+
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+  }
+}
+
+// ================================================
+// Auth Pages
+// ================================================
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  .logo-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 1.25rem;
+    background: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    box-shadow: 0 8px 24px rgba(18, 21, 32, 0.2);
+
+    .material-symbols-outlined {
+      font-size: 36px;
+      color: var(--primary);
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.375rem;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+}
+
+// ================================================
+// QR Code Display
+// ================================================
+.qr-card {
+  background: var(--bg-dark);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--white);
+
+  &__qr {
+    background: var(--white);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  &__label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 0.25rem;
+  }
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.375rem;
+
+    .material-symbols-outlined {
+      font-size: 16px;
+      color: var(--success);
+    }
+  }
+
+  &__timer {
+    font-size: 0.8rem;
+    color: var(--primary-light);
+    font-weight: 500;
+  }
+}
+
+// ================================================
+// Camera Grid
+// ================================================
+.camera-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.camera-card {
+  background: var(--bg-dark);
+  border-radius: 0.875rem;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+
+  &__preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #181b27 0%, #0a0d18 100%);
+
+    .material-symbols-outlined {
+      font-size: 36px;
+      color: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0.625rem;
+  }
+
+  &__name {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  &__location {
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.6);
+  }
+
+  &__timestamp {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    font-size: 0.6rem;
+    color: var(--white);
+    background: rgba(0,0,0,0.5);
+    padding: 0.125rem 0.375rem;
+    border-radius: 9999px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__expand {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 24px;
+    height: 24px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 0.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .material-symbols-outlined {
+      font-size: 14px;
+      color: var(--white);
+    }
+  }
+}
+
+// ================================================
+// Number Pad
+// ================================================
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+
+  &__key {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--surface);
+    border: none;
+    font-family: var(--font-primary);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.1s;
+    max-width: 72px;
+    max-height: 72px;
+    margin: 0 auto;
+    width: 100%;
+
+    &:active {
+      background: var(--surface-2);
+      transform: scale(0.94);
+    }
+
+    &--action {
+      background: transparent;
+      color: var(--primary);
+    }
+
+    &--delete {
+      background: transparent;
+    }
+  }
+}
+
+.code-display {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+
+  &__dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: transparent;
+    transition: all 0.2s;
+
+    &.filled {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+  }
+}
+
+// ================================================
+// Profile Components
+// ================================================
+.profile-header-card {
+  background: var(--bg-dark);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+
+  &__avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(29, 78, 237, 0.2);
+    border: 2px solid var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    .material-symbols-outlined {
+      font-size: 30px;
+      color: var(--primary);
+    }
+  }
+
+  &__info {
+    flex: 1;
+
+    .name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .role {
+      font-size: 0.75rem;
+      color: var(--primary-light);
+      font-weight: 500;
+    }
+
+    .location {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 1px;
+    }
+  }
+}
+
+// ================================================
+// Payment Method Cards
+// ================================================
+.payment-card {
+  background: linear-gradient(135deg, #0a0d18 0%, var(--bg-dark) 100%);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  &__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.75rem;
+    background: rgba(29, 78, 237, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    .material-symbols-outlined {
+      font-size: 22px;
+      color: var(--primary);
+    }
+  }
+
+  &__info {
+    flex: 1;
+
+    .card-type {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .card-number {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__badge {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 9999px;
+    background: rgba(52, 199, 89, 0.15);
+    color: var(--success);
+    font-weight: 600;
+  }
+}
+
+// ================================================
+// Utilities
+// ================================================
+.text-primary { color: var(--primary); }
+.text-muted { color: var(--text-muted); }
+.text-white { color: var(--white); }
+.bg-dark { background-color: var(--bg-dark); }
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 1rem 0;
+}
+
+.spacer { flex: 1; }
+
+// ================================================
+// Aurora auth theme (login / registro — liquid glass)
+// Tokens live on .aurora; .aurora.is-night flips to dark.
+// ================================================
+.aurora {
+  --lg-accent: #1d4eed;
+  --lg-accent-soft: #4a71f1;
+  --lg-accent-deep: #1036b1;
+  --lg-bg: #eaecf3;
+  --lg-bg2: #d5d9e5;
+  --lg-text: #13151b;
+  --lg-text-sec: rgba(19, 21, 27, 0.58);
+  --lg-text-ter: rgba(19, 21, 27, 0.40);
+  --lg-card: rgba(255, 255, 255, 0.52);
+  --lg-card-border: rgba(255, 255, 255, 0.85);
+  --lg-card-hi: rgba(255, 255, 255, 0.95);
+  --lg-field: rgba(255, 255, 255, 0.66);
+  --lg-field-border: rgba(19, 21, 27, 0.10);
+  --lg-social: rgba(255, 255, 255, 0.72);
+  --lg-social-border: rgba(19, 21, 27, 0.09);
+  --lg-divider: rgba(19, 21, 27, 0.12);
+  --lg-ph: rgba(19, 21, 27, 0.36);
+  --lg-tile-bg: #141722;
+  --lg-tile-border: rgba(255, 255, 255, 0.06);
+  --lg-blob2: #5a7ef6;
+
+  &.is-night {
+    --lg-bg: #0b0c11;
+    --lg-bg2: #040508;
+    --lg-text: #edf0f6;
+    --lg-text-sec: rgba(237, 240, 246, 0.62);
+    // 0.40 dejaba los legales y el separador "o continúa con" en 3.6:1 sobre
+    // el fondo oscuro — por debajo de AA para 12.5px. A 0.55 quedan en 5.9:1.
+    --lg-text-ter: rgba(237, 240, 246, 0.55);
+    --lg-card: rgba(26, 28, 36, 0.46);
+    --lg-card-border: rgba(255, 255, 255, 0.13);
+    --lg-card-hi: rgba(255, 255, 255, 0.14);
+    --lg-field: rgba(255, 255, 255, 0.055);
+    --lg-field-border: rgba(255, 255, 255, 0.13);
+    --lg-social: rgba(255, 255, 255, 0.06);
+    --lg-social-border: rgba(255, 255, 255, 0.14);
+    --lg-divider: rgba(255, 255, 255, 0.12);
+    --lg-ph: rgba(237, 240, 246, 0.34);
+    --lg-tile-bg: #161821;
+    --lg-tile-border: rgba(255, 255, 255, 0.10);
+    --lg-blob2: #3c66f0;
+  }
+}
+
+@keyframes lgRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes lgShine { 0% { left: -50%; } 60%, 100% { left: 130%; } }
+@keyframes lgFloatA { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(28px, 22px) scale(1.08); } }
+@keyframes lgFloatB { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-26px, 30px) scale(1.1); } }
+@keyframes lgFloatC { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(24px, -28px) scale(1.06); } }
+
+// ================================================
+// Redesign system helpers (resident screens)
+// ================================================
+// Scroll body padded so content clears the bottom nav.
+.screen-body {
+  padding-bottom: calc(var(--nav-height) + 1.5rem + env(safe-area-inset-bottom));
+}
+
+// Themed surface card.
+.t-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 13px;
+  box-shadow: var(--c-shadow);
+}
+
+// Section label row (title + optional count + action).
+.t-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 12px;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--c-text);
+    letter-spacing: -0.3px;
+  }
+  &__count {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--c-chip);
+    color: var(--c-text-sec);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  &__action {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+}
+
+// Themed status chip.
+.t-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+
+  &__dot { width: 5px; height: 5px; border-radius: 999px; }
+  &--success { background: var(--c-success-bg); color: var(--c-success); .t-chip__dot { background: var(--c-success); } }
+  &--danger { background: var(--c-danger-bg); color: var(--c-danger); .t-chip__dot { background: var(--c-danger); } }
+  &--warn { background: color-mix(in srgb, #c77b1f 14%, transparent); color: #c77b1f; .t-chip__dot { background: #c77b1f; } }
+  &--muted { background: var(--c-chip); color: var(--c-text-sec); .t-chip__dot { background: var(--c-text-ter); } }
+}
+
+// ================================================
+// Primitivos t-* — el estándar de las pantallas de residente
+// ================================================
+// Todo lo de abajo existe para que ninguna pantalla vuelva a inventar sus
+// propias clases. Antes cada una tenía su dialecto (.form-card, .prow,
+// .av__title, .cams__zonelabel…) y el resultado era que dos pantallas del
+// mismo flujo no se parecían entre sí.
+//
+// Regla: si necesitas una tarjeta, una fila, un campo o un botón, se usa lo
+// que hay aquí. Solo se escribe CSS local para lo que es único de esa
+// pantalla (un QR, una gráfica, un reproductor).
+
+// Bloque vertical de una pantalla: margen lateral estándar.
+.t-block {
+  padding: var(--app-pad) var(--app-pad) 0;
+
+  &--last { padding-bottom: var(--app-pad); }
+}
+
+// Rejilla de tarjetas. En móvil 2 columnas; al haber ancho, 4.
+// Es lo que evita que en tablet cuatro tarjetas se estiren como barras.
+.t-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+}
+
+// Dos bloques lado a lado cuando hay ancho; apilados en móvil.
+// Sirve para que en tablet no quede una sola columna larguísima.
+.t-cols {
+  display: grid;
+  gap: 0;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--app-pad);
+    align-items: start;
+  }
+}
+
+// Lista de filas dentro de una .t-card.
+.t-list {
+  overflow: hidden;
+
+  > * + * { border-top: 1px solid var(--c-border); }
+}
+
+// Fila: icono · texto (+ subtexto) · valor/chip · chevron.
+.t-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  text-decoration: none;
+  font-family: var(--font-primary);
+
+  &--btn { cursor: pointer; }
+  &--top { align-items: flex-start; }
+  &--danger .t-row__label { color: var(--c-danger); }
+
+  &__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: var(--c-chip);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .material-symbols-outlined { font-size: 18px; color: var(--c-text-sec); }
+
+    &--accent {
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+      .material-symbols-outlined { color: var(--accent); }
+    }
+    &--danger {
+      background: var(--c-danger-bg);
+      .material-symbols-outlined { color: var(--c-danger); }
+    }
+  }
+  &__text { flex: 1; min-width: 0; }
+  &__label { display: block; font-size: 15px; font-weight: 600; color: var(--c-text); }
+  &__sub { display: block; font-size: 12.5px; line-height: 1.45; color: var(--c-text-sec); margin-top: 1px; }
+  &__value { font-size: 14px; font-weight: 500; color: var(--c-text-sec); flex-shrink: 0; }
+  &__chevron { font-size: 19px; color: var(--c-text-ter); flex-shrink: 0; }
+}
+
+// Campo de formulario. Va dentro de una .t-card, uno debajo de otro.
+.t-field {
+  padding: 13px 15px;
+
+  &__label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--c-text-sec);
+    margin-bottom: 5px;
+  }
+  &__row { display: flex; align-items: center; gap: 9px; }
+  &__input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    background: none;
+    border: none;
+    outline: none;
+    font-family: var(--font-primary);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--c-text);
+    padding: 0;
+    caret-color: var(--accent);
+    &::placeholder { color: var(--c-text-ter); font-weight: 400; }
+  }
+  // Botón cuadrado al lado del input (mostrar contraseña, limpiar…).
+  &__btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    flex-shrink: 0;
+    cursor: pointer;
+    background: var(--c-chip);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .material-symbols-outlined { font-size: 17px; color: var(--c-text-sec); }
+  }
+  &__hint { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 1.4; color: var(--c-text-sec); margin-top: 6px;
+    .material-symbols-outlined { font-size: 14px; flex-shrink: 0; margin-top: 1px; } }
+  &__error { font-size: 12px; color: var(--c-danger); margin-top: 5px; }
+
+  // Valor en modo lectura. Comparte métricas con __input para que al pasar a
+  // edición el texto no salte de sitio.
+  &__static {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--c-text);
+    line-height: 1.35;
+    word-break: break-word;
+
+    &--empty { color: var(--c-text-ter); font-weight: 400; }
+  }
+
+  // En edición el input SÍ se dibuja como caja: sin borde no se distingue de
+  // un texto fijo y el usuario no sabe que puede escribir.
+  &--edit &__input {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 9px;
+    background: var(--c-surface-2);
+    border: 1px solid var(--c-border-2);
+    &:focus { border-color: var(--accent); }
+  }
+}
+
+// Par de botones lado a lado (Cancelar / Guardar).
+.t-btnrow {
+  display: flex;
+  gap: 10px;
+
+  > * { flex: 1; }
+}
+
+// Botón de acción a ancho completo.
+.t-btn {
+  width: 100%;
+  height: 50px;
+  border-radius: 11px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 700;
+  transition: opacity 0.15s, transform 0.1s;
+
+  .material-symbols-outlined { font-size: 19px; }
+  &:active:not(:disabled) { transform: scale(0.985); }
+  &:disabled { opacity: 0.45; cursor: default; }
+
+  &--primary { background: var(--accent); color: var(--accent-text); }
+  &--danger { background: var(--c-danger); color: #fff; }
+  &--ghost { background: transparent; border: 1px solid var(--c-border-2); color: var(--c-text); }
+  &--link { background: none; height: auto; padding: 8px; color: var(--c-text-sec); font-size: 14px; font-weight: 600; }
+}
+
+// Aviso en bloque (error, advertencia, confirmación).
+.t-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+
+  .material-symbols-outlined { font-size: 18px; flex-shrink: 0; }
+  &__title { font-weight: 700; }
+  &__text { opacity: 0.9; margin-top: 2px; }
+
+  &--danger { background: var(--c-danger-bg); color: var(--c-danger); }
+  &--warn { background: color-mix(in srgb, #c77b1f 12%, transparent); color: #c77b1f; }
+  &--ok { background: var(--c-success-bg); color: var(--c-success); }
+  &--info { background: var(--c-chip); color: var(--c-text-sec); }
+}
+
+// Interruptor on/off.
+.t-switch {
+  width: 48px;
+  height: 30px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: var(--c-border-2);
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+
+  &--on { background: var(--accent); }
+  &:disabled { opacity: 0.5; cursor: default; }
+  &__thumb {
+    position: absolute; top: 3px; left: 3px;
+    width: 24px; height: 24px; border-radius: 999px;
+    background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: left 0.2s;
+  }
+  &--on &__thumb { left: 21px; }
+}
+
+// Estado vacío / mensaje centrado de pantalla.
+.t-state {
+  text-align: center;
+  padding: 26px 16px;
+
+  &__icon { font-size: 44px; color: var(--c-text-sec); opacity: 0.5; }
+  &__title { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; color: var(--c-text); margin: 10px 0 6px; }
+  &__text { font-size: 13.5px; line-height: 1.5; color: var(--c-text-sec); max-width: 22rem; margin: 0 auto; }
+}
+
+// Spinner en línea. Cualquier pantalla que cargue usa este, no el suyo.
+@keyframes t-spin { to { transform: rotate(360deg); } }
+.t-spin { display: inline-block; animation: t-spin 1s linear infinite; }
+.t-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 32px 0;
+  color: var(--c-text-sec);
+  font-size: 14px;
+}

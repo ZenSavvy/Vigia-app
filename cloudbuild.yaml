@@ -1,0 +1,66 @@
+steps:
+  # step 1: Pull latest docker image.
+  - name: 'gcr.io/cloud-builders/docker'
+    id: "Pull latest image"
+    entrypoint: 'bash'
+    args: [
+     '-c',
+     'docker pull us-central1-docker.pkg.dev/shared-applications/applications/$_IMPL_NAME-$_APP_ENV:latest || exit 0'
+    ]
+  # step 2: Build docker image with tags commit hash and latest.
+  # Las substituciones $_NUXT_PUBLIC_* se configuran en el trigger de Cloud
+  # Build. Se hornean en el bundle durante el build; NO son variables de Cloud
+  # Run. Ponerlas en el servicio en vez de aquí no tiene ningún efecto: para
+  # cuando el contenedor arranca, el JavaScript ya está escrito.
+  # Las que falten quedan vacías y su botón de login social no se dibuja.
+  - name: gcr.io/cloud-builders/docker
+    id: "Build docker images"
+    args: [
+     'build',
+      '-t', 'us-central1-docker.pkg.dev/shared-applications/applications/$_IMPL_NAME-$_APP_ENV:$SHORT_SHA',
+      '-t', 'us-central1-docker.pkg.dev/shared-applications/applications/$_IMPL_NAME-$_APP_ENV:latest',
+      '--build-arg', 'NUXT_PUBLIC_API_BASE=$_NUXT_PUBLIC_API_BASE',
+      '--build-arg', 'NUXT_PUBLIC_GOOGLE_CLIENT_ID=$_NUXT_PUBLIC_GOOGLE_CLIENT_ID',
+      '--build-arg', 'NUXT_PUBLIC_APPLE_CLIENT_ID=$_NUXT_PUBLIC_APPLE_CLIENT_ID',
+      '.',
+    ]
+  # step 3: Push commit hash image to GCP registry
+  - name: "gcr.io/cloud-builders/docker"
+    id: "Push commit hash image"
+    args: ["push", "us-central1-docker.pkg.dev/shared-applications/applications/$_IMPL_NAME-$_APP_ENV:$SHORT_SHA"]
+    timeout: 1600s
+
+  # step 4: Push latest image to GCP registry
+  - name: "gcr.io/cloud-builders/docker"
+    id: "Push latest image"
+    args: ["push", "us-central1-docker.pkg.dev/shared-applications/applications/$_IMPL_NAME-$_APP_ENV:latest"]
+    timeout: 1600s
+
+  # step 5: Create Cloud Run instance
+  - id: "Deploy container image to Cloud Run"
+    name: 'gcr.io/cloud-builders/gcloud'
+    entrypoint: bash
+    args:
+    - -c
+    - |
+      gcloud run deploy $_IMPL_NAME-$_APP_ENV \
+      --image us-central1-docker.pkg.dev/shared-applications/applications/$_IMPL_NAME-$_APP_ENV:$SHORT_SHA \
+      --region us-central1
+    timeout: 1600s
+
+substitutions:
+  # Van con valor aquí y no solo en el trigger. El trigger de prod no traía
+  # _NUXT_PUBLIC_API_BASE, el build la sustituyó por vacío y producción quedó
+  # con apiBase:"" — el front pidiéndose el login a sí mismo, 404 en todo.
+  # Un trigger de otro entorno puede seguir sobrescribiéndolas.
+  _NUXT_PUBLIC_API_BASE: 'https://api.example.com' # EJEMPLO
+  _NUXT_PUBLIC_GOOGLE_CLIENT_ID: '451718334312-7b4peo4a9rts6k5iu6vmibc4ca2f1rrb.apps.googleusercontent.com'
+  # Sign in with Apple en WEB necesita un Services ID (MARCA.appId + .web o
+  # similar), NO el Bundle ID. Mientras no exista, el botón no se dibuja en la
+  # web; en la app nativa Apple funciona igual porque usa el Bundle ID.
+  _NUXT_PUBLIC_APPLE_CLIENT_ID: ''
+
+timeout: 3600s
+options:
+  machineType: "E2_HIGHCPU_8"
+  default_logs_bucket_behavior: REGIONAL_USER_OWNED_BUCKET

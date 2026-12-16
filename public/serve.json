@@ -1,0 +1,56 @@
+{
+  "headers": [
+    {
+      "source": ".well-known/apple-app-site-association",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/adm",
+      "destination": "https://admin.example.com/login",
+      "type": 301
+    },
+    {
+      "source": "/adm/:a",
+      "destination": "https://admin.example.com/:a",
+      "type": 301
+    },
+    {
+      "source": "/adm/:a/:b",
+      "destination": "https://admin.example.com/:a/:b",
+      "type": 301
+    },
+    {
+      "source": "/adm/:a/:b/:c",
+      "destination": "https://admin.example.com/:a/:b/:c",
+      "type": 301
+    },
+    {
+      "source": "/adm/:a/:b/:c/:d",
+      "destination": "https://admin.example.com/:a/:b/:c/:d",
+      "type": 301
+    },
+    {
+      "source": "/adm/:a/:b/:c/:d/:e",
+      "destination": "https://admin.example.com/:a/:b/:c/:d/:e",
+      "type": 301
+    },
+    {
+      "source": "/adm/**",
+      "destination": "https://admin.example.com/login",
+      "type": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/invitacion/**",
+      "destination": "/200.html"
+    }
+  ]
+}

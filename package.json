@@ -1,0 +1,51 @@
+{
+  "name": "control-acceso-app",
+  "private": true,
+  "type": "module",
+  "packageManager": "yarn@1.22.22",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev --port 4350",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "build:mobile": "nuxt generate && node scripts/check-mobile-build.mjs && cap sync",
+    "build:mobile:local": "nuxt generate && cap sync",
+    "check:mobile": "node scripts/check-mobile-build.mjs",
+    "ios": "cap open ios",
+    "android": "cap open android"
+  },
+  "//": "build:mobile necesita NUXT_PUBLIC_API_BASE (https de producción) y, si hay login con Google, NUXT_PUBLIC_GOOGLE_CLIENT_ID en el entorno: check-mobile-build.mjs aborta si la API es local. build:mobile:local respeta tu .env; úsalo solo con la IP de tu Mac en la red, porque dentro del teléfono localhost es el teléfono.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@capacitor/app": "^8.1.1",
+    "@capacitor/browser": "^8.0.4",
+    "@capacitor/core": "^8.4.2",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/push-notifications": "^8.1.2",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.3",
+    "@capgo/capacitor-social-login": "^8.3.39",
+    "@fontsource/manrope": "^5.3.2",
+    "@pinia/nuxt": "^0.10.1",
+    "firebase": "^12.16.0",
+    "hls.js": "^1.6.16",
+    "material-symbols": "^0.44.4",
+    "pinia": "^3.0.2",
+    "qrcode": "^1.5.4",
+    "vue": "latest",
+    "vue-router": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.4.2",
+    "@capacitor/cli": "^8.4.2",
+    "@capacitor/ios": "^8.4.2",
+    "@nuxt/devtools": "^1.7.0",
+    "@playwright/test": "^1.59.1",
+    "nuxt": "3.15.4",
+    "sass": "^1.86.0",
+    "typescript": "~5.9"
+  }
+}

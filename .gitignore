@@ -1,0 +1,23 @@
+# Nuxt
+.nuxt/
+.output/
+dist/
+# nuxt generate deja dist como symlink a .output/public; dist/ no lo cubre.
+dist
+.data/
+.cache/
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
