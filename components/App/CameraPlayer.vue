@@ -73,7 +73,7 @@ watch(() => props.active, (val) => {
 </script>
 
 <style scoped>
-.cam-player { position: relative; width: 100%; height: 100%; background: #06070c; }
+.cam-player { position: relative; width: 100%; height: 100%; background: #120C0E; }
 .cam-player__video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cam-player__overlay {
   position: absolute; inset: 0; display: flex; flex-direction: column;

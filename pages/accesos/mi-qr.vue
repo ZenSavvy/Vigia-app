@@ -164,7 +164,7 @@ function startCooldown(secs: number) {
 async function renderCanvasQR(code: string) {
   await nextTick()
   if (qrCanvas.value && code) {
-    await QRCode.toCanvas(qrCanvas.value, code, { width: 212, margin: 2, color: { dark: '#0c0e14', light: '#ffffff' } })
+    await QRCode.toCanvas(qrCanvas.value, code, { width: 212, margin: 2, color: { dark: '#140E10', light: '#ffffff' } })
   }
 }
 
@@ -184,7 +184,7 @@ watch(zoomed, async (open) => {
   if (open && (!qrImageUrl.value || qrImageError.value) && qrCode.value) {
     await nextTick()
     if (zoomCanvas.value) {
-      await QRCode.toCanvas(zoomCanvas.value, qrCode.value, { width: 300, margin: 2, color: { dark: '#0c0e14', light: '#ffffff' } })
+      await QRCode.toCanvas(zoomCanvas.value, qrCode.value, { width: 300, margin: 2, color: { dark: '#140E10', light: '#ffffff' } })
     }
   }
 })

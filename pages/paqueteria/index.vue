@@ -120,7 +120,7 @@ onMounted(load)
 
 .pq__banner {
   display: flex; align-items: center; gap: 9px;
-  background: rgba(29, 78, 237,0.1); border: 1px solid rgba(29, 78, 237,0.25);
+  background: rgba(122, 30, 58,0.1); border: 1px solid rgba(122, 30, 58,0.25);
   border-radius: 9px; padding: 11px 13px; font-size: 13.5px; color: var(--c-text);
 }
 .pq__banner .material-symbols-outlined { font-size: 20px; color: var(--accent); }
@@ -132,7 +132,7 @@ onMounted(load)
 .pq__icon {
   width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(29, 78, 237,0.14); color: var(--accent);
+  background: rgba(122, 30, 58,0.14); color: var(--accent);
 }
 .pq__icon--done { background: var(--c-chip); color: var(--c-text-sec); }
 .pq__icon .material-symbols-outlined { font-size: 20px; }

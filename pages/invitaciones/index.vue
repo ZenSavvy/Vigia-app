@@ -318,14 +318,14 @@ onMounted(async () => {
 }
 .vcard__bar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
   &--active { background: var(--c-success); }
-  &--consumed { background: #2563eb; }
+  &--consumed { background: #7A1E3A; }
   &--revoked { background: var(--c-danger); }
   &--expired { background: var(--c-text-ter); }
 }
 .vcard__avatar {
   width: 46px; height: 46px; border-radius: 9px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800;
   &--active { background: var(--c-success-bg); color: var(--c-success); }
-  &--consumed { background: rgba(37, 99, 235, 0.12); color: #2563eb; }
+  &--consumed { background: rgba(122, 30, 58, 0.12); color: #7A1E3A; }
   &--revoked { background: var(--c-danger-bg); color: var(--c-danger); }
   &--expired { background: var(--c-chip); color: var(--c-text-sec); }
   &--lg { width: 50px; height: 50px; border-radius: 10px; font-size: 18px; }
@@ -336,7 +336,7 @@ onMounted(async () => {
 .vcard__status {
   flex-shrink: 0; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
   &--active { color: var(--c-success); background: var(--c-success-bg); }
-  &--consumed { color: #2563eb; background: rgba(37, 99, 235, 0.12); }
+  &--consumed { color: #7A1E3A; background: rgba(122, 30, 58, 0.12); }
   &--revoked { color: var(--c-danger); background: var(--c-danger-bg); }
   &--expired { color: var(--c-text-sec); background: var(--c-chip); }
 }

@@ -1324,6 +1324,11 @@
   resolved "https://registry.yarnpkg.com/@fontsource/manrope/-/manrope-5.3.2.tgz#03ce5ad32cb99255c54ff2faf424a09b27bcea5c"
   integrity sha512-XoKwTV3pk08nYlKOwqAIbKeqVUvAy5pmnZU2QzV4L7Jg1V9oyhGeXK23/+OeW80BEdmssChwp+uw1Tl2FGtJDQ==
 
+"@fontsource/sora@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/sora/-/sora-5.3.1.tgz#e9424cad89705f38ebe56504571c35607bbdae8f"
+  integrity sha512-F9ovih919a5AlkXtR/rLsXNkPXY7kCjhMX/B3XpiH2pzvZwxnvLI2ef+yfY4T1OVDbls3DP/HVm/p9+spzWtKA==
+
 "@grpc/grpc-js@~1.9.0":
   version "1.9.16"
   resolved "https://registry.yarnpkg.com/@grpc/grpc-js/-/grpc-js-1.9.16.tgz#614f85036ac8e3c957374c1bd1ebb05934a79a1c"

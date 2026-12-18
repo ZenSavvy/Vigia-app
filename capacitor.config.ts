@@ -37,11 +37,11 @@ const config: CapacitorConfig = {
     SplashScreen: {
       // Mismo color que el `theme-color` y que el fondo oscuro de la app, para
       // que no haya un flashazo blanco entre el splash y el primer render.
-      backgroundColor: '#0b1330',
+      backgroundColor: '#1C1416',
       launchAutoHide: false, // la oculta la app cuando ya montó — ver plugins/capacitor.client.ts
       androidSpinnerStyle: 'small',
       iosSpinnerStyle: 'small',
-      spinnerColor: '#1d4eed',
+      spinnerColor: '#E9B8C2',
     },
   },
 }

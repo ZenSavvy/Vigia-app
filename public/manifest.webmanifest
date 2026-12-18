@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Vigía App",
-  "short_name": "Vigía",
+  "name": "Vaivén",
+  "short_name": "Vaivén",
   "description": "Control de accesos y seguridad",
   "lang": "es-MX",
   "dir": "ltr",
@@ -9,8 +9,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1330",
-  "theme_color": "#0b1330",
+  "background_color": "#1C1416",
+  "theme_color": "#1C1416",
   "categories": [
     "lifestyle",
     "utilities"

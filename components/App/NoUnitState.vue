@@ -22,7 +22,7 @@
   .btn-primary { max-width: 400px; justify-content: center; }
   &__icon {
     width: 80px; height: 80px; border-radius: 1.25rem;
-    background: rgba(29, 78, 237,0.1); display: flex; align-items: center; justify-content: center;
+    background: rgba(122, 30, 58,0.1); display: flex; align-items: center; justify-content: center;
     .material-symbols-outlined { font-size: 40px; color: var(--primary); }
   }
 }

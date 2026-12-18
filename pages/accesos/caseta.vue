@@ -310,8 +310,8 @@ async function handleGenerate(type: 'qr' | 'numeric') {
 .category-card {
   display: flex; align-items: center; gap: 0.875rem; background: var(--white);
   border: 1.5px solid var(--border); border-radius: 1rem; padding: 1rem; cursor: pointer; transition: all 0.2s;
-  &--active { border-color: var(--primary); background: rgba(29, 78, 237, 0.04); }
-  &__icon { width: 44px; height: 44px; border-radius: 0.75rem; background: rgba(29, 78, 237, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; .material-symbols-outlined { font-size: 22px; color: var(--primary); } }
+  &--active { border-color: var(--primary); background: rgba(122, 30, 58, 0.04); }
+  &__icon { width: 44px; height: 44px; border-radius: 0.75rem; background: rgba(122, 30, 58, 0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; .material-symbols-outlined { font-size: 22px; color: var(--primary); } }
   &__text { flex: 1; }
   &__title { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
   &__desc { font-size: 0.75rem; color: var(--text-muted); margin-top: 1px; }

@@ -497,8 +497,8 @@ onUnmounted(() => { if (cooldownTimer) clearInterval(cooldownTimer) })
 .home__hero-wrap { padding: var(--app-pad) var(--app-pad) 0; }
 .hero {
   position: relative; border-radius: 17px; overflow: hidden; padding: 20px;
-  background: linear-gradient(152deg, #1a1e2a 0%, #0c0e15 58%, #090a0f 100%);
-  box-shadow: 0 12px 32px rgba(19, 23, 37, 0.28);
+  background: linear-gradient(152deg, #22181B 0%, #140E10 58%, #120C0E 100%);
+  box-shadow: 0 12px 32px rgba(26, 18, 20, 0.28);
 }
 .hero__glow {
   position: absolute; top: -60px; right: -40px; width: 220px; height: 220px; border-radius: 999px;

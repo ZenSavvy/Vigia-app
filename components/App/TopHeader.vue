@@ -2,9 +2,8 @@
   <header class="top-header">
     <div class="top-header__row">
       <div class="top-header__brand">
-        <div class="top-header__logo">{{ MARCA.nombre.charAt(0) }}</div>
         <div class="top-header__brandtext">
-          <div class="top-header__brandname">{{ MARCA.nombre }}</div>
+          <MarcaLogo class="top-header__logo" :width="78" :label="MARCA.nombre" />
           <div class="top-header__brandsub">App</div>
         </div>
       </div>
@@ -47,14 +46,8 @@ withDefaults(defineProps<{ title: string; subtitle?: string; notif?: number }>()
     min-height: 50px;
   }
   &__brand { display: flex; align-items: center; gap: 9px; }
-  &__logo {
-    width: 32px; height: 32px; border-radius: 9px; background: var(--accent);
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-weight: 800; font-size: 14px; letter-spacing: -0.5px;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 25%, transparent);
-  }
+  &__logo { margin-bottom: 3px; }
   &__brandtext { line-height: 1.05; }
-  &__brandname { font-size: 13.5px; font-weight: 800; color: var(--accent); letter-spacing: -0.2px; }
   &__brandsub { font-size: 11px; color: var(--c-text-sec); font-weight: 500; }
 
   &__center {

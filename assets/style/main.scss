@@ -9,45 +9,53 @@
 // ================================================
 :root {
   // ── Brand accent ──
-  --accent: #1d4eed;
-  --accent-text: #ffffff;
+  --accent: #7A1E3A;
+  --accent-text: #FFFCF8;
 
   // ── Themed surface tokens (Light) ──
-  --app-bg: #e6e8ee;
-  --c-surface: #ffffff;
-  --c-surface-2: #f1f2f6;
-  --c-text: #15161a;
-  --c-text-sec: rgba(21, 22, 26, 0.56);
-  --c-text-ter: rgba(21, 22, 26, 0.40);
-  --c-border: rgba(21, 22, 26, 0.08);
-  --c-border-2: rgba(21, 22, 26, 0.13);
-  --c-header-bg: rgba(241, 242, 246, 0.82);
-  --c-nav-bg: rgba(241, 242, 246, 0.86);
-  --c-chip: #e7e9f0;
+  --app-bg: #F5EFE6;
+  --c-surface: #FFFCF8;
+  --c-surface-2: #F1EAE0;
+  --c-text: #1C1416;
+  --c-text-sec: rgba(28, 20, 22, 0.66);
+  --c-text-ter: rgba(28, 20, 22, 0.5);
+  --c-border: rgba(28, 20, 22, 0.08);
+  --c-border-2: rgba(28, 20, 22, 0.13);
+  --c-header-bg: rgba(245, 239, 230, 0.82);
+  --c-nav-bg: rgba(245, 239, 230, 0.86);
+  --c-chip: #EBE2D6;
   --c-success: #15803d;
   --c-success-bg: #e8f1ea;
   --c-danger: #dc2626;
   --c-danger-bg: #fbeaea;
-  --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 5px 16px rgba(0, 0, 0, 0.05);
+  --c-shadow: 0 1px 2px rgba(60, 24, 34, 0.05), 0 6px 16px -6px rgba(60, 24, 34, 0.14);
 
   // ── Legacy aliases (kept for untouched screens) ──
-  --primary: #1d4eed;
-  --primary-dark: #103ac4;
-  --primary-light: #6a8af5;
-  --bg-light: #f9f9fb;
-  --bg-dark: #0b1330;
-  --surface: #e9eaef;
-  --surface-2: #dddfe6;
-  --text-dark: #0a0d18;
-  --text-muted: #5e6476;
-  --text-light: #949aac;
-  --white: #ffffff;
-  --border: #c9ccd7;
+  --primary: #7A1E3A;
+  --primary-dark: #5C1229;
+  --primary-light: #C2607A;
+  --bg-light: #FFFCF8;
+  --bg-dark: #1C1416;
+  --surface: #F1EAE0;
+  --surface-2: #EBE2D6;
+  --text-dark: #1C1416;
+  --text-muted: #5D5654;
+  --text-light: #88827E;
+  --white: #FFFCF8;
+  --border: #CAC3BC;
   --success: #34c759;
   --danger: #ff3b30;
   --warning: #ff9500;
 
   --font-primary: 'Manrope', sans-serif;
+  --font-display: 'Sora', 'Manrope', sans-serif;
+
+  // ── Logotipo Vaivén (components/Marca) ──
+  --logo-txt: #7A1E3A;
+  --logo-main: #7A1E3A;
+  --logo-ghost: #E9B8C2;
+  --logo-acc: #7A1E3A;
+  --logo-bg: var(--app-bg);
   --nav-height: 72px;
   --header-height: 64px;
 
@@ -78,17 +86,26 @@
 
 // ── Night mode: flip themed tokens only ──
 [data-theme="night"] {
-  --app-bg: #0a0e1b;
-  --c-surface: #121a30;
-  --c-surface-2: #17203a;
-  --c-text: #eceef3;
-  --c-text-sec: rgba(236, 238, 243, 0.56);
-  --c-text-ter: rgba(236, 238, 243, 0.36);
+  --accent: #E9B8C2;
+  --accent-text: #1C1416;
+  --logo-txt: #F5EFE6;
+  --logo-main: #E9B8C2;
+  --logo-ghost: #6E3A4B;
+  --logo-acc: #E9B8C2;
+  --primary: #E9B8C2;
+  --primary-dark: #C2607A;
+  --primary-light: #F5EFE6;
+  --app-bg: #140E10;
+  --c-surface: #22181B;
+  --c-surface-2: #2A1E22;
+  --c-text: #F5EFE6;
+  --c-text-sec: rgba(245, 239, 230, 0.56);
+  --c-text-ter: rgba(245, 239, 230, 0.36);
   --c-border: rgba(255, 255, 255, 0.07);
   --c-border-2: rgba(255, 255, 255, 0.11);
-  --c-header-bg: rgba(10, 14, 27, 0.72);
-  --c-nav-bg: rgba(10, 14, 27, 0.82);
-  --c-chip: #1a2546;
+  --c-header-bg: rgba(20, 14, 16, 0.72);
+  --c-nav-bg: rgba(20, 14, 16, 0.82);
+  --c-chip: #3A1E28;
   --c-success: #34d399;
   --c-success-bg: rgba(52, 211, 153, 0.13);
   --c-danger: #f87171;
@@ -129,6 +146,11 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Titulares en Sora (marca Vaivén); el cuerpo sigue en Manrope.
+h1, h2 {
+  font-family: var(--font-display);
 }
 
 // ================================================
@@ -477,7 +499,7 @@ html, body {
   transition: all 0.2s;
 
   &:hover {
-    background-color: rgba(29, 78, 237, 0.08);
+    background-color: rgba(122, 30, 58, 0.08);
   }
 
   .material-symbols-outlined {
@@ -568,7 +590,7 @@ html, body {
 
   &:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(29, 78, 237, 0.12);
+    box-shadow: 0 0 0 3px rgba(122, 30, 58, 0.12);
   }
 }
 
@@ -641,7 +663,7 @@ html, body {
     flex-shrink: 0;
 
     &--primary {
-      background: rgba(29, 78, 237, 0.12);
+      background: rgba(122, 30, 58, 0.12);
       color: var(--primary);
     }
 
@@ -758,7 +780,7 @@ html, body {
   }
 
   &--primary {
-    background: rgba(29, 78, 237, 0.12);
+    background: rgba(122, 30, 58, 0.12);
     color: var(--primary);
   }
 
@@ -793,7 +815,7 @@ html, body {
     align-items: center;
     justify-content: center;
     margin: 0 auto 1rem;
-    box-shadow: 0 8px 24px rgba(18, 21, 32, 0.2);
+    box-shadow: 0 8px 24px rgba(26, 18, 20, 0.2);
 
     .material-symbols-outlined {
       font-size: 36px;
@@ -896,7 +918,7 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #181b27 0%, #0a0d18 100%);
+    background: linear-gradient(135deg, #22181B 0%, #1C1416 100%);
 
     .material-symbols-outlined {
       font-size: 36px;
@@ -1038,7 +1060,7 @@ html, body {
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background: rgba(29, 78, 237, 0.2);
+    background: rgba(122, 30, 58, 0.2);
     border: 2px solid var(--primary);
     display: flex;
     align-items: center;
@@ -1078,7 +1100,7 @@ html, body {
 // Payment Method Cards
 // ================================================
 .payment-card {
-  background: linear-gradient(135deg, #0a0d18 0%, var(--bg-dark) 100%);
+  background: linear-gradient(135deg, #1C1416 0%, var(--bg-dark) 100%);
   border-radius: 1rem;
   padding: 1.25rem;
   color: var(--white);
@@ -1092,7 +1114,7 @@ html, body {
     width: 44px;
     height: 44px;
     border-radius: 0.75rem;
-    background: rgba(29, 78, 237, 0.2);
+    background: rgba(122, 30, 58, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1150,36 +1172,41 @@ html, body {
 // Tokens live on .aurora; .aurora.is-night flips to dark.
 // ================================================
 .aurora {
-  --lg-accent: #1d4eed;
-  --lg-accent-soft: #4a71f1;
-  --lg-accent-deep: #1036b1;
-  --lg-bg: #eaecf3;
-  --lg-bg2: #d5d9e5;
-  --lg-text: #13151b;
-  --lg-text-sec: rgba(19, 21, 27, 0.58);
-  --lg-text-ter: rgba(19, 21, 27, 0.40);
-  --lg-card: rgba(255, 255, 255, 0.52);
+  --lg-accent: #7A1E3A;
+  --lg-on-accent: #FFFCF8;
+  --lg-accent-soft: #C2607A;
+  --lg-accent-deep: #5C1229;
+  --lg-bg: #F5EFE6;
+  --lg-bg2: #EBE2D6;
+  --lg-text: #1C1416;
+  --lg-text-sec: rgba(28, 20, 22, 0.58);
+  --lg-text-ter: rgba(28, 20, 22, 0.40);
+  --lg-card: rgba(255, 252, 248, 0.6);
   --lg-card-border: rgba(255, 255, 255, 0.85);
   --lg-card-hi: rgba(255, 255, 255, 0.95);
   --lg-field: rgba(255, 255, 255, 0.66);
-  --lg-field-border: rgba(19, 21, 27, 0.10);
+  --lg-field-border: rgba(28, 20, 22, 0.10);
   --lg-social: rgba(255, 255, 255, 0.72);
-  --lg-social-border: rgba(19, 21, 27, 0.09);
-  --lg-divider: rgba(19, 21, 27, 0.12);
-  --lg-ph: rgba(19, 21, 27, 0.36);
-  --lg-tile-bg: #141722;
+  --lg-social-border: rgba(28, 20, 22, 0.09);
+  --lg-divider: rgba(28, 20, 22, 0.12);
+  --lg-ph: rgba(28, 20, 22, 0.36);
+  --lg-tile-bg: #7A1E3A;
   --lg-tile-border: rgba(255, 255, 255, 0.06);
-  --lg-blob2: #5a7ef6;
+  --lg-blob2: #C2607A;
 
   &.is-night {
-    --lg-bg: #0b0c11;
-    --lg-bg2: #040508;
-    --lg-text: #edf0f6;
-    --lg-text-sec: rgba(237, 240, 246, 0.62);
+    --lg-accent: #E9B8C2;
+    --lg-accent-soft: #F5EFE6;
+    --lg-accent-deep: #C2607A;
+    --lg-on-accent: #1C1416;
+    --lg-bg: #140E10;
+    --lg-bg2: #120C0E;
+    --lg-text: #F5EFE6;
+    --lg-text-sec: rgba(245, 239, 230, 0.62);
     // 0.40 dejaba los legales y el separador "o continúa con" en 3.6:1 sobre
     // el fondo oscuro — por debajo de AA para 12.5px. A 0.55 quedan en 5.9:1.
-    --lg-text-ter: rgba(237, 240, 246, 0.55);
-    --lg-card: rgba(26, 28, 36, 0.46);
+    --lg-text-ter: rgba(245, 239, 230, 0.55);
+    --lg-card: rgba(34, 24, 27, 0.46);
     --lg-card-border: rgba(255, 255, 255, 0.13);
     --lg-card-hi: rgba(255, 255, 255, 0.14);
     --lg-field: rgba(255, 255, 255, 0.055);
@@ -1187,10 +1214,10 @@ html, body {
     --lg-social: rgba(255, 255, 255, 0.06);
     --lg-social-border: rgba(255, 255, 255, 0.14);
     --lg-divider: rgba(255, 255, 255, 0.12);
-    --lg-ph: rgba(237, 240, 246, 0.34);
-    --lg-tile-bg: #161821;
+    --lg-ph: rgba(245, 239, 230, 0.34);
+    --lg-tile-bg: #3A1E28;
     --lg-tile-border: rgba(255, 255, 255, 0.10);
-    --lg-blob2: #3c66f0;
+    --lg-blob2: #C2607A;
   }
 }
 

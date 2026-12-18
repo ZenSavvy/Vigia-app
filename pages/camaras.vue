@@ -495,7 +495,7 @@ onUnmounted(() => {
   padding: 16px;
 }
 .viewer__box {
-  background: #0d0e13;
+  background: #140E10;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 14px;
   overflow: hidden;

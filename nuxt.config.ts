@@ -23,6 +23,8 @@ export default defineNuxtConfig({
     '@fontsource/manrope/latin-600.css',
     '@fontsource/manrope/latin-700.css',
     '@fontsource/manrope/latin-800.css',
+    '@fontsource/sora/latin-600.css',
+    '@fontsource/sora/latin-700.css',
     '~/assets/style/main.scss',
   ],
 

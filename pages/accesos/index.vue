@@ -551,13 +551,13 @@ onUnmounted(() => {
 
 /* ── Viewer ── */
 .viewer { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); display: flex; align-items: center; justify-content: center; z-index: 500; padding: 1rem; }
-.viewer__box { background: #0a0d18; border-radius: 14px; overflow: hidden; width: 100%; max-width: 480px; }
+.viewer__box { background: #1C1416; border-radius: 14px; overflow: hidden; width: 100%; max-width: 480px; }
 .viewer__head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; }
 .viewer__name { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem; }
 .viewer__live { display: inline-flex; align-items: center; gap: 5px; font-size: 0.6rem; font-weight: 800; color: #fff; }
 .viewer__dot { width: 7px; height: 7px; border-radius: 999px; background: #ff3b30; box-shadow: 0 0 6px #ff3b30; animation: dot-pulse 1.6s ease-in-out infinite; }
 .viewer__close { width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; .material-symbols-outlined { font-size: 18px; } }
-.viewer__feed { aspect-ratio: 16 / 9; background: #06070c; }
+.viewer__feed { aspect-ratio: 16 / 9; background: #120C0E; }
 .viewer__img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .viewer__open {
   width: calc(100% - 2.5rem); margin: 1rem 1.25rem; padding: 0.875rem; border: none; border-radius: 0.875rem;
@@ -584,7 +584,7 @@ onUnmounted(() => {
 .sheet__title { font-size: 18px; font-weight: 800; color: var(--c-text); letter-spacing: -0.3px; &--center { text-align: center; } }
 .sheet__place { font-size: 13px; color: var(--c-text-sec); }
 .sheet__sub { font-size: 13px; color: var(--c-text-sec); text-align: center; margin-bottom: 1.25rem; }
-.sheet__preview { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; margin-bottom: 16px; background: #06070c; }
+.sheet__preview { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; margin-bottom: 16px; background: #120C0E; }
 .sheet__previmg { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sheet__previve { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 5px; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px); padding: 5px 9px; border-radius: 999px; color: #fff; font-size: 10px; font-weight: 700; }
 .sheet__cta {

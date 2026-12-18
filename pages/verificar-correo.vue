@@ -90,7 +90,7 @@ function continuar() {
 <style scoped>
 .icon-circle {
   width: 80px; height: 80px; border-radius: 50%;
-  background: rgba(29, 78, 237, 0.1);
+  background: rgba(122, 30, 58, 0.1);
   display: flex; align-items: center; justify-content: center;
   .material-symbols-outlined { font-size: 40px; color: var(--primary); }
   &--success { background: rgba(52,199,89,0.12); .material-symbols-outlined { color: var(--success); font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; } }

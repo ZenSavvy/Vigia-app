@@ -185,7 +185,7 @@ async function submit() {
   width: 64px; height: 64px; border-radius: 1.25rem;
   background: var(--bg-dark);
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 8px 24px rgba(18, 21, 32,0.25);
+  box-shadow: 0 8px 24px rgba(26, 18, 20,0.25);
 }
 .auth-brand__logo .material-symbols-outlined {
   font-size: 32px; color: var(--primary);
@@ -219,7 +219,7 @@ async function submit() {
 .field__input::placeholder { color: var(--text-light); }
 .field__input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(29, 78, 237,0.1);
+  box-shadow: 0 0 0 3px rgba(122, 30, 58,0.1);
   background: var(--white);
 }
 

@@ -10,7 +10,7 @@
       <!-- Brand -->
       <div class="brand" style="animation-delay:40ms">
         <div class="brand__tile">
-          <span class="material-symbols-outlined">apartment</span>
+          <MarcaSimbolo :size="38" />
         </div>
         <div class="brand__text">
           <div class="brand__welcome">Bienvenido a</div>
@@ -81,7 +81,7 @@
             Google
           </button>
           <button v-if="appleEnabled" type="button" class="social__btn" :disabled="socialBusy" @click="withApple">
-            <svg width="19" height="19" viewBox="0 0 24 24" :fill="isNight ? '#fff' : '#13151b'" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" :fill="isNight ? '#fff' : '#1C1416'" aria-hidden="true">
               <path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.6.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.9 2.4-1.6 2.9-.4 7.1 1.2 9.4.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14 5.4c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.8-1.2z" />
             </svg>
             Apple
@@ -189,7 +189,7 @@ async function handleLogin() {
   background: var(--lg-tile-bg); border: 1px solid var(--lg-tile-border);
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 10px 30px color-mix(in srgb, var(--lg-accent) 25%, transparent), 0 2px 8px rgba(0, 0, 0, 0.3);
-  .material-symbols-outlined { font-size: 33px; color: var(--lg-accent); }
+  --logo-main: #F5EFE6; --logo-ghost: #E9B8C2; --logo-bg: var(--lg-tile-bg);
 }
 .brand__welcome { font-size: 14px; font-weight: 600; color: var(--lg-text-sec); letter-spacing: 0.2px; }
 .brand__name { font-size: 30px; font-weight: 800; color: var(--lg-text); letter-spacing: -0.8px; margin-top: 3px; span { color: var(--lg-accent); } }
@@ -200,7 +200,7 @@ async function handleLogin() {
   margin-top: 30px; position: relative; border-radius: 22px; padding: 22px;
   background: var(--lg-card); border: 1px solid var(--lg-card-border);
   backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%);
-  box-shadow: 0 30px 70px rgba(30, 51, 120, 0.18), inset 0 1px 2px var(--lg-card-hi);
+  box-shadow: 0 30px 70px rgba(58, 30, 40, 0.18), inset 0 1px 2px var(--lg-card-hi);
   display: flex; flex-direction: column; gap: 16px;
   animation: lgRise 0.7s cubic-bezier(.2,.8,.2,1) both;
 }
@@ -226,7 +226,7 @@ async function handleLogin() {
 /* primary button */
 .lg-primary {
   position: relative; overflow: hidden; width: 100%; height: 58px; border: none; cursor: pointer; border-radius: 12px;
-  color: #fff; font-size: 17px; font-weight: 700; letter-spacing: 0.2px;
+  color: var(--lg-on-accent, #FFFCF8); font-size: 17px; font-weight: 700; letter-spacing: 0.2px;
   background: linear-gradient(135deg, var(--lg-accent-soft), var(--lg-accent) 52%, var(--lg-accent-deep));
   box-shadow: 0 12px 30px color-mix(in srgb, var(--lg-accent) 40%, transparent), inset 0 1px 1px rgba(255, 255, 255, 0.4);
   display: flex; align-items: center; justify-content: center;

@@ -8,7 +8,7 @@
     <!-- Root tabs: la marca logo -->
     <div v-else class="app-header__logo">
       <div class="app-header__logo-text">
-        <span class="brand">{{ MARCA.nombre }}</span>
+        <MarcaLogo class="brand" :width="84" :label="MARCA.nombre" />
         <span class="subtitle">App</span>
       </div>
     </div>

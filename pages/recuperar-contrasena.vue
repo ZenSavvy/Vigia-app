@@ -125,7 +125,7 @@ async function handleSubmit() {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(18, 21, 32,0.25);
+  box-shadow: 0 8px 24px rgba(26, 18, 20,0.25);
   .material-symbols-outlined {
     font-size: 32px;
     color: var(--primary);
@@ -170,7 +170,7 @@ async function handleSubmit() {
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
   &::placeholder { color: var(--text-light); }
-  &:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 237,0.1); background: var(--white); }
+  &:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(122, 30, 58,0.1); background: var(--white); }
 }
 
 .success-card {

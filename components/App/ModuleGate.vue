@@ -76,14 +76,14 @@ const hasModule = computed(() => {
 const META: Record<string, { icon: string; iconBg: string; iconColor: string; title: string }> = {
   access: {
     icon: 'lock',
-    iconBg: 'rgba(29, 78, 237,0.12)',
-    iconColor: '#1d4eed',
+    iconBg: 'rgba(122, 30, 58,0.12)',
+    iconColor: '#7A1E3A',
     title: 'Control de accesos',
   },
   cameras: {
     icon: 'videocam',
-    iconBg: 'rgba(99,102,241,0.12)',
-    iconColor: '#6366f1',
+    iconBg: 'rgba(122, 30, 58,0.12)',
+    iconColor: '#C2607A',
     title: 'Videovigilancia',
   },
   residents: {
